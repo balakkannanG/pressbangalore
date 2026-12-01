@@ -12,25 +12,56 @@ import {
 import Client from "./components/Client";
 import FloatingContact from "./components/FloatingContact";
 import TrustSection from "./components/TrustSection";
-import {
-  BenefitsSection,
-  GallerySection,
-  HeroSection,
-  QuickContact,
-  QuoteSection,
-  ServiceAreaSection,
-  ServicesSection,
-  SiteFooter,
-  SiteHeader,
-  WorkShowcaseSection,
-} from "./components/Sections";
+import { phoneNumber } from "./components/contact";
+import BenefitsSection from "./components/BenefitsSection/BenefitsSection";
+import GallerySection from "./components/GallerySection/GallerySection";
+import HeroSection from "./components/Herosection/HeroSection";
+import QuickContact from "./components/QuickContact/QuickContact";
+import QuoteSection from "./components/QuoteSection/QuoteSection";
+import ServiceAreaSection from "./components/ServiceAreaSection/ServiceAreaSection";
+import ServicesSection from "./components/ServicesSection/ServicesSection";
+import SiteFooter from "./components/SiteFooter/SiteFooter";
+import SiteHeader from "./components/SiteHeader/SiteHeader";
+import WorkShowcaseSection from "./components/WorkShowcaseSection/WorkShowcaseSection";
 
-const phoneNumber = "+919844027757";
 const whatsappLink = `https://wa.me/${phoneNumber}`;
 const address =
   "113, Ramachandrapura Main Rd, Beside Halli Thota, Vidyaranyapura, Bengaluru, Karnataka 560097";
 
 const services = [
+    {
+    name: "Offset Printing",
+    category: "Multicolor Printing",
+    description: "High-quality offset printing for a range of products and materials.",
+    image: "/services/offset%20Printing.png",
+    imageAlt: "High-quality offset printing for business materials",
+    icon: Printer,
+  },
+       {
+    name: "Digital Printing",
+    category: "Multicolor Printing",
+    description: "High-quality digital printing for a range of products and materials.",
+    image: "/services/Digital printing.png",
+    imageAlt: "High-quality digital printing for business materials",
+    icon: Printer,
+  },
+      {
+    name: "Flex Printing",
+    category: "Multicolor Printing",
+    description: "High-quality flex printing for a range of products and materials.",
+    image: "/services/flex printing.png",
+    imageAlt: "High-quality flex printing for business materials",
+    icon: Printer,
+  },
+       {
+    name: "Rollup Standy Printing",
+    category: "Multicolor Printing",
+    description: "High-quality rollup standy printing for a range of products and materials.",
+    image: "/services/Roll up Standy.png",
+    imageAlt: "High-quality rollup standy printing for business materials",
+    icon: Printer,
+  },
+
   {
     name: "ID Cards",
     category: "ID Cards",
@@ -49,7 +80,7 @@ const services = [
   },
   {
     name: "Brochures",
-    category: "Professional Print",
+    category: "Professional Printing",
     description: "Tell your brand story with polished folded or multi-page brochures.",
     image: "/services/Brochures.png",
     imageAlt: "Custom company brochures in a premium printed finish",
@@ -57,7 +88,7 @@ const services = [
   },
   {
     name: "Leaflets",
-    category: "Professional Print",
+    category: "Professional Printing",
     description: "Full-color leaflets to promote products, offers and local events.",
     image: "/services/Leaflets.png",
     imageAlt: "Printed promotional leaflets for businesses",
@@ -65,7 +96,7 @@ const services = [
   },
   {
     name: "Visiting Cards",
-    category: "Professional Print",
+    category: "Professional Printing",
     description: "Make a memorable first impression with custom business cards and finishes.",
     image: "/services/Visiting%20Cards.png",
     imageAlt: "Premium printed visiting cards for a range of businesses",
@@ -73,15 +104,15 @@ const services = [
   },
   {
     name: "Letterheads",
-    category: "Professional Print",
+    category: "Professional Printing",
     description: "Branded letterheads for consistent business communication.",
-    image: "/services/Letterheads.png",
+    image: "/services/Letterhead.jpg",
     imageAlt: "Custom branded company letterheads",
     icon: Printer,
   },
   {
     name: "Bill Books",
-    category: "Professional Print",
+    category: "Professional Printing",
     description: "Custom invoice, receipt and order books printed with your business details.",
     image: "/services/Bill%20Books.png",
     imageAlt: "Personalized invoice, receipt and order books",
@@ -89,47 +120,57 @@ const services = [
   },
   {
     name: "Envelopes",
-    category: "Professional Print",
+    category: "Professional Printing",
     description: "Custom printed envelopes with your business name and branding.",
     image: "/services/Envlops.png",
     imageAlt: "Custom branded printed envelopes",
     icon: Printer,
   },
   {
+    name: "Burger Box",
+    category: "Packing",
+    description: "Custom printed burger boxes for takeaway and food service.",
+    image: "/services/Burger%20box.png",
+    imageAlt: "Printed packaging box for burgers",
+    icon: Layers3,
+  },
+  {
+    name: "Invitations",
+    category: "Professional Printing",
+    description: "Personalized invitations for weddings, celebrations and special events.",
+    image: "/services/Invitations.png",
+    imageAlt: "Printed invitations for weddings and celebrations",
+    icon: Sparkles,
+  },
+  {
     name: "Flyer Printing",
-    category: "Professional Print",
+    category: "Professional Printing",
     description: "Full-color flyers to promote your business, products and offers.",
     image: "/services/Flyer%20Printing.webp",
     imageAlt: "Printed promotional flyers for businesses and events",
     icon: FileUp,
   },
-  {
-    name: "Offset Printing",
-    category: "Professional Print",
-    description: "High-quality offset printing for a range of products and materials.",
-    image: "/services/offset%20Printing.png",
-    imageAlt: "High-quality offset printing for business materials",
-    icon: Printer,
-  },
+
   {
     name: "Pamphlets",
-    category: "Professional Print",
+    category: "Professional Printing",
     description: "Easy-to-distribute pamphlets for promotions and business information.",
     image: "/services/Pamphlets.png",
     imageAlt: "Printed pamphlets for promotions and business information",
     icon: FileUp,
   },
+
   {
-    name: "Stickers",
-    category: "Professional Print",
-    description: "Custom printed stickers for products, packaging and promotions.",
-    image: "/services/Stickers.png",
-    imageAlt: "Custom printed stickers and product labels",
-    icon: Sparkles,
+    name: "Journals",
+    category: "Professional Printing",
+    description: "Custom notebooks and journals with covers that represent your brand.",
+    image: "/services/Journals.png",
+    imageAlt: "Custom printed journals and notebooks",
+    icon: Layers3,
   },
   {
     name: "Hospital File Folder PVC and Board",
-    category: "Professional Print",
+    category: "Professional Printing",
     description: "Durable PVC and board file folders for hospitals and healthcare providers.",
     image: "/services/Hospital%20File%20folder%20PVC%20and%20Board.png",
     imageAlt: "Printed hospital file folders made from PVC and board",
@@ -151,14 +192,6 @@ const services = [
     imageAlt: "Printed hanging dangler for a promotional display",
   },
   {
-    name: "Invitations",
-    category: "Events",
-    description: "Personalized invitations for weddings, celebrations and special events.",
-    image: "/services/Invitations.png",
-    imageAlt: "Printed invitations for weddings and celebrations",
-    icon: Sparkles,
-  },
-  {
     name: "Mug Printing",
     category: "Events",
     description: "Personalized printed mugs for gifts, events and brand merchandise.",
@@ -174,32 +207,23 @@ const services = [
     imageAlt: "Printed table tent card for a business or event",
   },
   {
-    name: "Journals",
-    category: "Journals / Book Print",
-    description: "Custom notebooks and journals with covers that represent your brand.",
-    image: "/services/Journals.png",
-    imageAlt: "Custom printed journals and notebooks",
-    icon: Layers3,
+    name: "Roll up standy for Marrege and functions",
+    category: "Events",
+    description: "Printed roll up stands for weddings and functions.",
+    image: "/services/Roll up standy forr Marrege and functions.png",
+    imageAlt: "Printed roll up stand for a business or event",
   },
   {
     name: "Packing Boxes",
-    category: "Packaging",
+    category: "Packing",
     description: "Custom printed packaging boxes that make every delivery memorable.",
     image: "/services/Packing%20Boxes.png",
     imageAlt: "Custom printed packaging boxes for retail products",
     icon: Layers3,
   },
   {
-    name: "Burger Box",
-    category: "Packaging",
-    description: "Custom printed burger boxes for takeaway and food service.",
-    image: "/services/Burger%20box.png",
-    imageAlt: "Printed packaging box for burgers",
-    icon: Layers3,
-  },
-  {
     name: "Cake Box",
-    category: "Packaging",
+    category: "Packing",
     description: "Custom printed cake boxes for bakeries, celebrations and takeaway.",
     image: "/services/Cake%20Box.png",
     imageAlt: "Printed packaging box for cakes",
@@ -207,7 +231,7 @@ const services = [
   },
   {
     name: "Corrugated Boxes",
-    category: "Packaging",
+    category: "Packing",
     description: "Durable corrugated boxes for product packaging and shipping.",
     image: "/services/Corrugated%20Boxes.jpg",
     imageAlt: "Corrugated cardboard boxes for packaging and shipping",
@@ -215,7 +239,7 @@ const services = [
   },
   {
     name: "Corrugated Boxes 2",
-    category: "Packaging",
+    category: "Packing",
     description: "Corrugated packaging boxes for protecting and shipping products.",
     image: "/services/Corrugated%20Boxes%202.jpg",
     imageAlt: "Corrugated boxes for product packaging",
@@ -223,10 +247,42 @@ const services = [
   },
   {
     name: "Corrugated Carton Box",
-    category: "Packaging",
+    category: "Packing",
     description: "Custom carton boxes made for reliable product packaging and delivery.",
     image: "/services/Corrugated%20Carton%20box.png",
     imageAlt: "Corrugated carton box for product packaging",
+    icon: Layers3,
+  },
+    {
+    name: "3D Boards",
+      category: "Sign Boards",
+    description: "Custom 3D boards for signage, displays and promotional use.",
+    image: "/services/3D Boards.png",
+    imageAlt: "3D board for signage or promotional use",
+    icon: Layers3,
+  },
+     {
+      name: "2D Acrylic Sign Boards",
+      category: "Sign Boards",
+      description: "Custom 2D acrylic sign boards for businesses and promotional displays.",
+    image: "/services/2d-acrylic-sign-board.jpg",
+      imageAlt: "Custom 2D acrylic sign board",
+    icon: Layers3,
+  },
+       {
+    name: "Display Boards",
+      category: "Sign Boards",
+    description: "Custom display boards for signage, presentations and promotional use.",
+    image: "/services/Display Board.png",
+    imageAlt: "Display board for signage or promotional use",
+    icon: Layers3,
+  },
+       {
+    name: "Company Name Boards",
+    category: "Sign Boards",
+    description: "Custom company name boards for signage, presentations and promotional use.",
+    image: "/services/Company Name Board.png",
+    imageAlt: "Company name board for signage or promotional use",
     icon: Layers3,
   },
 ];
@@ -428,7 +484,31 @@ const workProjects = [
     category: "Editorial & print",
     image: "/hero/Luxury%20Print%20Studio%20Still%20Life.png",
     alt: "A premium printed collection of books, brochures and color samples",
-  }
+  },
+  {
+    title: "3D sign board",
+    category: "Sign boards",
+    image: "/services/3D%20Boards.png",
+    alt: "Custom 3D sign board",
+  },
+  {
+    title: "2D sign board",
+    category: "Sign boards",
+    image: "/services/2d-acrylic-sign-board.jpg",
+    alt: "Custom 2D acrylic sign board",
+  },
+  {
+    title: "Roll-up standee",
+    category: "Display signage",
+    image: "/services/Roll%20up%20Standy.png",
+    alt: "Printed roll-up standee for events and promotions",
+  },
+  {
+    title: "Burger box",
+    category: "Packaging",
+    image: "/services/Burger%20box.png",
+    alt: "Custom printed burger packaging box",
+  },
 ];
 
 const neighbourhoods = [
@@ -483,7 +563,6 @@ const slides = [
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [slide, setSlide] = useState(0);
-  const [files, setFiles] = useState([]);
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
@@ -496,11 +575,11 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const handleQuote = (event) => {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
+  const handleQuote = (form, verificationWindow) => {
+    if (form.get("website")) return;
+
     const message = [
-      "Hello Creative Prints, I'd like a quote.",
+      "Hello Press Bangalore, I'd like a quote.",
       `Name: ${form.get("name")}`,
       `Phone: ${form.get("phone")}`,
       `Service: ${form.get("service")}`,
@@ -508,19 +587,17 @@ function App() {
       `Quantity: ${form.get("quantity") || "Not specified"}`,
       `Need installation: ${form.get("installation")}`,
       `Details: ${form.get("details") || "None"}`,
-      files.length
-        ? `Artwork to share separately: ${files.map((file) => file.name).join(", ")}`
-        : "",
     ]
       .filter(Boolean)
       .join("\n");
 
-    window.open(
-      `${whatsappLink}?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
-    setNotice("Your enquiry is ready in WhatsApp. Attach any artwork there before sending.");
+    const destination = `${whatsappLink}?text=${encodeURIComponent(message)}`;
+    if (verificationWindow && !verificationWindow.closed) {
+      verificationWindow.location.replace(destination);
+    } else {
+      window.location.assign(destination);
+    }
+    setNotice("Your enquiry is ready in WhatsApp.");
   };
 
   return (
@@ -547,9 +624,8 @@ function App() {
         <QuoteSection
           whatsappLink={whatsappLink}
           handleQuote={handleQuote}
-          files={files}
-          setFiles={setFiles}
           notice={notice}
+          serviceItems={services}
         />
       </main>
       <SiteFooter whatsappLink={whatsappLink} />

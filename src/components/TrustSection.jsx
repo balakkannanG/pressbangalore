@@ -10,14 +10,14 @@ const trustMetrics = [
     icon: Award,
   },
   {
-    value: 1200,
+    value: 12000,
     suffix: "+",
     label: "Clients served",
     detail: "Businesses who trust our team",
     icon: UsersRound,
   },
   {
-    value: 5,
+    value: 17,
     suffix: " Lakh+",
     label: "Prints delivered",
     detail: "Ideas brought to life in print",

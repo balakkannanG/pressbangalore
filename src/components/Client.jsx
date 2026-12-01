@@ -1,36 +1,30 @@
 import React from "react";
 
-const clientLogos = [
-  { name: "Google", src: "https://cdn.simpleicons.org/google/4285F4" },
-  { name: "Netflix", src: "https://cdn.simpleicons.org/netflix/E50914" },
-  { name: "Apple", src: "https://cdn.simpleicons.org/apple/111111" },
-  { name: "Nike", src: "https://cdn.simpleicons.org/nike/111111" },
-  { name: "Adidas", src: "https://cdn.simpleicons.org/adidas/111111" },
-  { name: "Coca-Cola", src: "https://cdn.simpleicons.org/cocacola/F40009" },
-  { name: "Samsung", src: "https://cdn.simpleicons.org/samsung/1428A0" },
-  { name: "Spotify", src: "https://cdn.simpleicons.org/spotify/1DB954" },
-  { name: "McDonald's", src: "https://cdn.simpleicons.org/mcdonalds/DA291C" },
-  { name: "Starbucks", src: "https://cdn.simpleicons.org/starbucks/00704A" },
-];
+const clientLogos = Array.from({ length: 35 }, (_, index) => {
+  const number = index + 1;
+  const extension = number === 13 ? "JPG" : "jpg";
 
-function LogoGroup({ hidden = false }) {
+  return {
+    name: `Client ${number}`,
+    src: `/logo/companylogo/${number}.${extension}`,
+  };
+});
+
+function LogoGroup({ logos, hidden = false }) {
   return (
     <div className="flex shrink-0 items-center gap-4 pr-4" aria-hidden={hidden}>
-      {clientLogos.map(({ name, src }) => (
+      {logos.map(({ name, src }) => (
         <div
-          className="flex h-[68px] w-[178px] shrink-0 items-center justify-center gap-3 rounded-xl border border-[#e9e7e2] bg-white px-5 shadow-[0_3px_12px_#17202c0a] max-sm:h-[58px] max-sm:w-[150px] max-sm:gap-2.5 max-sm:px-3"
+          className="flex h-[80px] w-[178px] shrink-0 items-center justify-center gap-3 rounded-xl border border-[#e9e7e2] bg-white px-5 shadow-[0_3px_12px_#17202c0a] max-sm:h-[58px] max-sm:w-[150px] max-sm:gap-2.5 max-sm:px-3"
           key={name}
         >
           <img
-            className="h-7 w-7 shrink-0 object-contain max-sm:h-6 max-sm:w-6"
+            className="h-full w-full object-contain"
             src={src}
             alt={hidden ? "" : `${name} logo`}
             loading="lazy"
             decoding="async"
           />
-          <span className="whitespace-nowrap font-heading text-[14px] font-extrabold tracking-[-.3px] text-[#303843] max-sm:text-[12px]">
-            {name}
-          </span>
         </div>
       ))}
     </div>
@@ -38,6 +32,9 @@ function LogoGroup({ hidden = false }) {
 }
 
 export default function Client() {
+  const firstRowLogos = clientLogos.slice(0, 17);
+  const secondRowLogos = clientLogos.slice(17);
+
   return (
     <section
       className="overflow-hidden bg-[#FFF2D7] py-12 text-[#20263a] max-md:py-10"
@@ -59,9 +56,13 @@ export default function Client() {
       </div>
 
       <div className="client-marquee overflow-hidden">
-        <div className="client-marquee-track flex w-max">
-          <LogoGroup />
-          <LogoGroup hidden />
+        <div className="client-marquee-track client-marquee-track-left flex w-max">
+          <LogoGroup logos={firstRowLogos} />
+          <LogoGroup logos={firstRowLogos} hidden />
+        </div>
+        <div className="client-marquee-track client-marquee-track-right mt-5 flex w-max">
+          <LogoGroup logos={secondRowLogos} />
+          <LogoGroup logos={secondRowLogos} hidden />
         </div>
       </div>
     </section>
