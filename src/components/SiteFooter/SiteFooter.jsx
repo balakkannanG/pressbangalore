@@ -14,7 +14,7 @@ export default function SiteFooter({ whatsappLink }) {
               alt="Press Bangalore"
             />
           </a>
-                    <p className="mt-4 max-w-[270px] text-[14px] max-md:text-[10px] leading-[1.7] uppercase text-[#fff] font-bold text-center">Unit Of Cauvery Graphics</p>
+                    <p className="-mt-2 max-w-[270px] text-[14px] max-md:text-[10px] leading-[1.7] uppercase text-[#D98B00] font-bold text-center">Unit Of Cauvery Graphics</p>
                  
           <p className="mt-4 max-w-[270px] text-[11px] leading-[1.7] text-[#b5bec8] text-center">Press Bangalore solutions for local businesses, events and ideas worth sharing.</p>
           <a className="mt-[14px] inline-flex items-center gap-[7px] text-[10px] font-bold text-[#D98B00]" href={whatsappLink} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Say hello on WhatsApp <ArrowUpRight size={14} /></a>
@@ -36,8 +36,8 @@ export default function SiteFooter({ whatsappLink }) {
         </div>
         <div className="flex flex-col items-start gap-[11px] max-md:items-center max-md:text-center">
           <h3 className="mb-1 font-heading text-sm font-bold">Workshop hours</h3>
-          <p className="text-xs leading-[1.7] text-[#aab4be]">Monday – Saturday<br /><b className="font-semibold text-white">9:00 AM – 9:00 PM</b></p>
-          <p className="text-xs leading-[1.7] text-[#aab4be]">Sunday<br /><b className="font-semibold text-white">10:00 AM – 4:00 PM</b></p>
+          <p className="text-xs leading-[1.7] text-[#aab4be]">Monday – Saturday<br /><b className="font-semibold text-white">9:00 AM – 6:00 PM</b></p>
+          <p className="text-xs leading-[1.7] text-[#aab4be]">Sunday<br /><b className="font-semibold text-white">Holiday</b></p>
           
         </div>
         <div className="flex flex-col items-center gap-[11px] max-md:items-center max-md:text-center ">

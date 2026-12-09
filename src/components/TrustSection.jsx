@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Award, Printer, UsersRound } from "lucide-react";
+import { Award, Eye, Printer, UsersRound } from "lucide-react";
 
-const trustMetrics = [
+const baseTrustMetrics = [
   {
     value: 25,
     suffix: "+",
@@ -25,10 +25,33 @@ const trustMetrics = [
   },
 ];
 
+let fallbackSessionId;
+
+const getVisitSessionId = () => {
+  try {
+    let sessionId = sessionStorage.getItem("pressbangalore-visit-id");
+    if (!sessionId) {
+      sessionId =
+        typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      sessionStorage.setItem("pressbangalore-visit-id", sessionId);
+    }
+    return sessionId;
+  } catch {
+    fallbackSessionId =
+      fallbackSessionId ||
+      `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    return fallbackSessionId;
+  }
+};
+
 function CountUp({ target, started, suffix }) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
+    if (!Number.isFinite(target)) return undefined;
+
     if (!started) {
       setCount(0);
       return undefined;
@@ -63,8 +86,8 @@ function CountUp({ target, started, suffix }) {
 
   return (
     <>
-      {new Intl.NumberFormat("en-IN").format(count)}
-      {suffix}
+      {Number.isFinite(target) ? new Intl.NumberFormat("en-IN").format(count) : "—"}
+      {Number.isFinite(target) ? suffix : ""}
     </>
   );
 }
@@ -72,6 +95,54 @@ function CountUp({ target, started, suffix }) {
 export default function TrustSection() {
   const sectionRef = useRef(null);
   const [started, setStarted] = useState(false);
+  const [totalVisits, setTotalVisits] = useState(null);
+  const [visitCountError, setVisitCountError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const sessionId = getVisitSessionId();
+    const eventSource = new EventSource("/api/visitors/stream");
+    eventSource.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        if (Number.isFinite(data.count)) {
+          setTotalVisits(data.count);
+          setVisitCountError(false);
+        }
+      } catch {
+        console.error("Could not read the website visit count update.");
+      }
+    };
+
+    eventSource.onerror = () => {
+      if (active && totalVisits === null) setVisitCountError(true);
+    };
+
+    fetch("/api/visitors/visit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId }),
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Visit counter returned ${response.status}`);
+        return response.json();
+      })
+      .then((data) => {
+        if (active && Number.isFinite(data.count)) {
+          setTotalVisits(data.count);
+          setVisitCountError(false);
+        }
+      })
+      .catch((error) => {
+        console.error("Could not update the website visit count.", error);
+        if (active) setVisitCountError(true);
+      });
+
+    return () => {
+      active = false;
+      eventSource.close();
+    };
+  }, []);
 
   useEffect(() => {
     if (!sectionRef.current) return undefined;
@@ -116,8 +187,20 @@ export default function TrustSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-4 max-md:gap-3 max-[600px]:grid-cols-1">
-          {trustMetrics.map(({ value, suffix, label, detail, icon: Icon }, index) => (
+        <div className="grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-[600px]:grid-cols-2">
+          {[
+            ...baseTrustMetrics,
+            {
+              value: totalVisits,
+              suffix: "",
+              label: "Website visits",
+              detail:
+                visitCountError && totalVisits === null
+                  ? "Visit count unavailable"
+                  : "Total visits, updated automatically",
+              icon: Eye,
+            },
+          ].map(({ value, suffix, label, detail, icon: Icon }, index) => (
             <article
               className="group relative isolate overflow-hidden rounded-2xl border border-white/90 bg-gradient-to-br from-white via-[#fffaf0] to-[#ffedc2] p-6 text-center shadow-[0_16px_35px_#8a5a001f,0_3px_8px_#20263a18] transition duration-300 hover:-translate-y-1 hover:border-[#FFB40D]/60 hover:shadow-[0_22px_46px_#8a5a0033,0_5px_12px_#20263a20] max-md:p-5"
               key={label}

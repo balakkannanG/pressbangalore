@@ -79,6 +79,22 @@ const services = [
     icon: BadgeCheck,
   },
   {
+    name: "ID Badge Holders",
+    category: "ID Cards",
+    description: "Branded badge holders for teams, conferences and campus events.",
+    image: "/services/ID%20Badge%20Holders.png",
+    imageAlt: "Custom printed ID badge holders for events and conferences",
+    icon: BadgeCheck,
+  },
+  {
+    name: "Events ID Badge Holders",
+    category: "ID Cards",
+    description: "Branded badge holders for events and conferences.",
+    image: "/services/Events ID Badge.png",
+    imageAlt: "Custom printed ID badge holders for events and conferences",
+    icon: BadgeCheck,
+  },
+  {
     name: "Brochures",
     category: "Professional Printing",
     description: "Tell your brand story with polished folded or multi-page brochures.",
@@ -126,14 +142,7 @@ const services = [
     imageAlt: "Custom branded printed envelopes",
     icon: Printer,
   },
-  {
-    name: "Burger Box",
-    category: "Packing",
-    description: "Custom printed burger boxes for takeaway and food service.",
-    image: "/services/Burger%20box.png",
-    imageAlt: "Printed packaging box for burgers",
-    icon: Layers3,
-  },
+ 
   {
     name: "Invitations",
     category: "Professional Printing",
@@ -206,12 +215,30 @@ const services = [
     image: "/services/Table_Tent%20%20card.jpg",
     imageAlt: "Printed table tent card for a business or event",
   },
+  
   {
-    name: "Roll up standy for Marrege and functions",
-    category: "Events",
-    description: "Printed roll up stands for weddings and functions.",
-    image: "/services/Roll up standy forr Marrege and functions.png",
-    imageAlt: "Printed roll up stand for a business or event",
+    name: "Cheese Box / Burger Box",
+    category: "Packing",
+    description: "Custom printed Cheese Box/Burger Box boxes that make every delivery memorable.",
+    image: "/services/Cheesecake Boxes.png",
+    imageAlt: "Custom printed Cheese Box/Burger Box boxes for retail products",
+    icon: Layers3,
+  },
+  {
+    name: "Matafebox",
+    category: "Packing",
+    description: "Custom printed Matafebox boxes that make every delivery memorable.",
+    image: "/services/matafebox.png",
+    imageAlt: "Custom printed Matafebox boxes for retail products",
+    icon: Layers3,
+  },
+   {
+    name: "Burger Box",
+    category: "Packing",
+    description: "Custom printed burger boxes for takeaway and food service.",
+    image: "/services/Burger%20box.png",
+    imageAlt: "Printed packaging box for burgers",
+    icon: Layers3,
   },
   {
     name: "Packing Boxes",
@@ -261,6 +288,14 @@ const services = [
     imageAlt: "3D board for signage or promotional use",
     icon: Layers3,
   },
+    {
+    name: "3D Company Name Boards",
+      category: "Sign Boards",
+    description: "Custom 3D boards for signage, displays and promotional use.",
+    image: "/services/3d Company Name borad.png",
+    imageAlt: "3D board for signage or promotional use",
+    icon: Layers3,
+  },
      {
       name: "2D Acrylic Sign Boards",
       category: "Sign Boards",
@@ -285,6 +320,29 @@ const services = [
     imageAlt: "Company name board for signage or promotional use",
     icon: Layers3,
   },
+       {
+    name: "Iron Stand (Folding Type)",
+    category: "Sign Boards",
+    description: "Custom iron stands for signage, presentations and promotional use.",
+    image: "/services/Irons standy Fold.png",
+    imageAlt: "Iron stand for signage or promotional use",
+    icon: Layers3,
+  },
+       {
+    name: "Iron Poster Stand",
+    category: "Sign Boards",
+    description: "Custom iron stands for signage, presentations and promotional use.",
+    image: "/services/Iron Standy Banner.png",
+    imageAlt: "Iron stand for signage or promotional use",
+    icon: Layers3,
+  },
+  {
+    name: "Roll up standy for Marrege and functions",
+    category: "Sign Boards",
+    description: "Printed roll up stands for weddings and functions.",
+    image: "/services/Roll up standy forr Marrege and functions.png",
+    imageAlt: "Printed roll up stand for a business or event",
+  }
 ];
 
 const usps = [
@@ -312,13 +370,14 @@ const usps = [
 
   },
   {
-    title: "Local Support in Bengaluru",
+    title: "Local Support",
     description:
-      "Get assistance with your printing requirements from a local team serving businesses in and around Bengaluru.",
+      "Get assistance with your printing requirements from a local team serving businesses.",
     icon: MapPin,
     subtitle: "LOCAL PRINTING SUPPORT",
 
   },
+  
 ];
 
 const gallery = [

@@ -309,7 +309,7 @@ export default function QuoteSection({ whatsappLink, handleQuote, notice, servic
           {captchaError && <p className="mt-2 text-[11px] text-red-700" role="alert">{captchaError}</p>}
           {submitError && <p className="mt-2 text-[11px] text-red-700" role="alert">{submitError}</p>}
         </div>
-        <button className="mt-[14px] inline-flex min-h-[43px] w-full items-center justify-center gap-[9px] rounded-lg bg-gradient-to-r from-[#D98B00] to-[#FFD166] px-[17px] text-[13px] font-bold text-white shadow-[0_5px_12px_#FFB40D30] transition hover:-translate-y-px hover:from-[#9A6500] hover:to-[#D98B00] disabled:cursor-not-allowed disabled:opacity-70" type="submit" disabled={isVerifying || hasSubmitted}>
+        <button className="mt-[14px] inline-flex min-h-[43px] w-full items-center justify-center gap-[9px] rounded-lg bg-gradient-to-r from-[#D98B00] to-[#D98B00] px-[17px] text-[13px] font-bold text-white shadow-[0_5px_12px_#FFB40D30] transition hover:-translate-y-px hover:from-[#D98B00] hover:to-[#D98B00] disabled:cursor-not-allowed disabled:opacity-70" type="submit" disabled={isVerifying || hasSubmitted}>
           {isVerifying ? "Verifying..." : hasSubmitted ? "Enquiry opened" : "Continue in WhatsApp"} <ArrowRight size={17} />
         </button>
         {notice && <p className="mt-2.5 text-[11px] leading-[1.5] text-[#12734f]" role="status">{notice}</p>}
