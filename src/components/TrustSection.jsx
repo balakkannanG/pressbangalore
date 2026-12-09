@@ -101,22 +101,27 @@ export default function TrustSection() {
   useEffect(() => {
     let active = true;
     const sessionId = getVisitSessionId();
-    const eventSource = new EventSource("/api/visitors/stream");
-    eventSource.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-        if (Number.isFinite(data.count)) {
-          setTotalVisits(data.count);
-          setVisitCountError(false);
-        }
-      } catch {
-        console.error("Could not read the website visit count update.");
-      }
+    const updateCount = (count) => {
+      if (!Number.isFinite(count)) return;
+      setTotalVisits((current) =>
+        current === null ? count : Math.max(current, count),
+      );
+      setVisitCountError(false);
     };
 
-    eventSource.onerror = () => {
-      if (active && totalVisits === null) setVisitCountError(true);
-    };
+    const refreshCount = () =>
+      fetch("/api/visitors/count")
+        .then((response) => {
+          if (!response.ok) throw new Error(`Visit counter returned ${response.status}`);
+          return response.json();
+        })
+        .then((data) => {
+          if (active) updateCount(data.count);
+        })
+        .catch((error) => {
+          console.error("Could not load the website visit count.", error);
+          if (active) setVisitCountError(true);
+        });
 
     fetch("/api/visitors/visit", {
       method: "POST",
@@ -128,19 +133,18 @@ export default function TrustSection() {
         return response.json();
       })
       .then((data) => {
-        if (active && Number.isFinite(data.count)) {
-          setTotalVisits(data.count);
-          setVisitCountError(false);
-        }
+        if (active) updateCount(data.count);
       })
       .catch((error) => {
         console.error("Could not update the website visit count.", error);
         if (active) setVisitCountError(true);
       });
 
+    const countInterval = window.setInterval(refreshCount, 15000);
+
     return () => {
       active = false;
-      eventSource.close();
+      window.clearInterval(countInterval);
     };
   }, []);
 

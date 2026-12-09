@@ -9,7 +9,6 @@ const visitDataPath =
   process.env.VISIT_COUNT_FILE ||
   join(process.cwd(), "data", "visitor-count.json");
 const visitedSessions = new Set();
-const streams = new Set();
 let totalVisits = 0;
 let visitQueue = Promise.resolve();
 
@@ -19,11 +18,6 @@ const json = (response, status, body) => {
     "Cache-Control": "no-store",
   });
   response.end(JSON.stringify(body));
-};
-
-const broadcastVisitorCount = () => {
-  const payload = `data: ${JSON.stringify({ count: totalVisits })}\n\n`;
-  for (const stream of streams) stream.write(payload);
 };
 
 const loadVisitCount = async () => {
@@ -129,7 +123,6 @@ const server = createServer(async (request, response) => {
 
     try {
       const count = await recordVisit(sessionId.slice(0, 128));
-      broadcastVisitorCount();
       json(response, 200, { count });
     } catch (error) {
       console.error("Could not save website visit count.", error);
@@ -138,19 +131,8 @@ const server = createServer(async (request, response) => {
     return;
   }
 
-  if (url.pathname === "/api/visitors/stream" && request.method === "GET") {
-    response.writeHead(200, {
-      "Content-Type": "text/event-stream",
-      "Cache-Control": "no-cache",
-      Connection: "keep-alive",
-    });
-    response.write(`data: ${JSON.stringify({ count: totalVisits })}\n\n`);
-    streams.add(response);
-    const keepAlive = setInterval(() => response.write(": keepalive\n\n"), 15000);
-    request.on("close", () => {
-      clearInterval(keepAlive);
-      streams.delete(response);
-    });
+  if (url.pathname === "/api/visitors/count" && request.method === "GET") {
+    json(response, 200, { count: totalVisits });
     return;
   }
 
