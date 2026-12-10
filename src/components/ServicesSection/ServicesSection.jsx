@@ -54,7 +54,7 @@ export default function ServicesSection({ services }) {
                           />
                         </a>
                         <a
-                          className="inline-flex min-h-9 w-full flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[linear-gradient(135deg,#D98B00,#FFD166)] px-2 text-[10px] font-bold text-white transition hover:bg-[linear-gradient(135deg,#D98B00,#FFD166)]focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange max-md:gap-1 max-md:px-1.5 max-md:text-[9px]"
+                          className="inline-flex min-h-9 w-full flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[linear-gradient(135deg,#D98B00,#FFD166)] px-2 text-[14px] font-bold text-white transition hover:bg-[linear-gradient(135deg,#D98B00,#FFD166)]focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange max-md:gap-1 max-md:px-1.5 max-md:text-[12px]"
                           href="#quote"
                           aria-label={`Get a quote for ${name}`}
                         >

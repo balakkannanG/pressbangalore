@@ -54,8 +54,8 @@ export default function SiteHeader({ menuOpen, setMenuOpen, closeMenu }) {
         </nav>
 
         <div className="ml-0 flex items-center gap-[9px] max-lg:gap-1.5 max-md:ml-auto">
-          <a className="inline-flex min-h-[43px] items-center justify-center gap-[9px] rounded-lg border border-[#ded8eb] bg-white px-[17px] text-[13px] font-bold leading-tight text-[#303447] transition hover:-translate-y-px hover:border-[#FFB40D] hover:text-[#9A6500] max-lg:min-h-[40px] max-lg:px-3 max-lg:text-[11px] max-md:hidden" href={`tel:${phoneNumber}`}>Contact us</a>
-          <a className="inline-flex min-h-[43px] items-center justify-center gap-[9px] rounded-lg bg-gradient-to-r from-[#D98B00] to-[#FFD166] px-[17px] text-[13px] font-bold leading-tight text-white shadow-[0_5px_12px_#FFB40D30] transition hover:-translate-y-px hover:from-[#9A6500] hover:to-[#D98B00] max-lg:min-h-[40px] max-lg:px-3 max-lg:text-[11px] max-md:min-h-9 max-md:px-[11px] max-md:text-[10px] max-sm:px-[9px] max-sm:text-[9px]" href="#quote">Get a quote</a>
+          <a className="inline-flex min-h-[43px] items-center justify-center gap-[9px] rounded-lg border border-[#ded8eb] bg-white px-[17px] text-[14px] font-bold leading-tight text-[#303447] transition hover:-translate-y-px hover:border-[#FFB40D] hover:text-[#9A6500] max-lg:min-h-[40px] max-lg:px-3 max-lg:text-[14px] max-md:hidden" href={`tel:${phoneNumber}`}>Contact us</a>
+          <a className="inline-flex min-h-[43px] items-center justify-center gap-[9px] rounded-lg bg-gradient-to-r from-[#D98B00] to-[#FFD166] px-[17px] text-[14px] font-bold leading-tight text-white shadow-[0_5px_12px_#FFB40D30] transition hover:-translate-y-px hover:from-[#9A6500] hover:to-[#D98B00] max-lg:min-h-[40px] max-lg:px-3 max-lg:text-[14px] max-md:min-h-9 max-md:px-[11px] max-md:text-[12px] max-sm:px-[9px] max-sm:text-[10px]" href="#quote">Get a quote</a>
           <button
             className="hidden h-[37px] w-[37px] shrink-0 place-items-center rounded-lg border border-neutral-700 bg-[#151619] text-white max-md:grid max-sm:h-[34px] max-sm:w-[34px]"
             type="button"

@@ -31,7 +31,7 @@ export default function SiteFooter({ whatsappLink }) {
           <a className="text-xs leading-[1.55] text-[#b5bec8] hover:text-[#FFB40D]" href={`tel:${phoneNumber}`}>Call</a>
           <a className="text-xs leading-[1.55] text-[#b5bec8] hover:text-[#FFB40D]" href={whatsappLink} target="_blank" rel="noreferrer">WhatsApp</a>
           <a className="text-xs leading-[1.55] text-[#b5bec8] hover:text-[#FFB40D]" href="#quote">Request a quote</a>
-          <span className="text-xs leading-[1.55] text-[#b5bec8]">Vidyaranyapura, Bengaluru</span>
+          <span className="text-xs leading-[1.55] text-[#b5bec8]">RT Nagar, Bengaluru - 560032</span>
        
         </div>
         <div className="flex flex-col items-start gap-[11px] max-md:items-center max-md:text-center">
@@ -53,7 +53,7 @@ export default function SiteFooter({ whatsappLink }) {
         </div>
       </div>
       <div className="mx-auto mb-0 flex min-h-12 w-[min(1160px,calc(100%_-_64px))] items-center justify-between border-t border-neutral-800 text-xs text-[#9da7b2] max-md:mb-[58px] max-md:w-[min(calc(100%_-_40px),560px)] max-md:flex-col max-md:justify-center max-md:gap-2 max-md:py-3 max-md:text-center max-sm:w-[calc(100%_-_30px)]"><span>© 2026 Press Bangalore · All rights reserved.</span>
-      <a className="inline-flex items-center gap-[5px] text-xs text-[#9da7b2]" href="https://www.heireachmedia.com/" target="_blank" rel="noreferrer">Made with passion by : <img src="/logo/heireachmedia-footer.png" className="h-[30px] w-[200px]" width="200" height="31" alt="Heireach Media" loading="lazy" decoding="async" /> </a>
+      {/* <a className="inline-flex items-center gap-[5px] text-xs text-[#9da7b2]" href="https://www.heireachmedia.com/" target="_blank" rel="noreferrer">Made with passion by : <img src="/logo/heireachmedia-footer.png" className="h-[30px] w-[200px]" width="200" height="31" alt="Heireach Media" loading="lazy" decoding="async" /> </a> */}
       <a className="inline-flex items-center gap-[5px] text-xs text-[#FFB40D]" href="#top">Back to top <ArrowDown className="rotate-180" size={14} /></a></div>
     </footer>
   );

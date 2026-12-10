@@ -54,7 +54,7 @@ const services = [
     icon: Printer,
   },
        {
-    name: "Rollup Standy Printing",
+    name: "Rollup Standy",
     category: "Multicolor Printing",
     description: "High-quality rollup standy printing for a range of products and materials.",
     image: "/services/Roll up Standy.png",
@@ -87,7 +87,7 @@ const services = [
     icon: BadgeCheck,
   },
   {
-    name: "Events ID Badge Holders",
+    name: "Events ID Cards",
     category: "ID Cards",
     description: "Branded badge holders for events and conferences.",
     image: "/services/Events ID Badge.png",
@@ -174,6 +174,14 @@ const services = [
     category: "Professional Printing",
     description: "Custom notebooks and journals with covers that represent your brand.",
     image: "/services/Journals.png",
+    imageAlt: "Custom printed journals and notebooks",
+    icon: Layers3,
+  },
+  {
+    name: "Calendars",
+    category: "Professional Printing",
+    description: "Custom notebooks and journals with covers that represent your brand.",
+    image: "/services/Desk Calendars.png",
     imageAlt: "Custom printed journals and notebooks",
     icon: Layers3,
   },
@@ -337,7 +345,7 @@ const services = [
     icon: Layers3,
   },
   {
-    name: "Roll up standy for Marrege and functions",
+    name: "Events Rollup standy",
     category: "Sign Boards",
     description: "Printed roll up stands for weddings and functions.",
     image: "/services/Roll up standy forr Marrege and functions.png",
