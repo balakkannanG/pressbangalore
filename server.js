@@ -5,11 +5,12 @@ import { dirname, extname, join, normalize } from "node:path";
 const isProduction =
   process.env.NODE_ENV === "production" || process.argv.includes("--production");
 const port = Number(process.env.PORT || 5173);
+const startingVisitCount = 52000;
 const visitDataPath =
   process.env.VISIT_COUNT_FILE ||
   join(process.cwd(), "data", "visitor-count.json");
 const visitedSessions = new Set();
-let totalVisits = 0;
+let totalVisits = startingVisitCount;
 let visitQueue = Promise.resolve();
 
 const json = (response, status, body) => {
@@ -29,14 +30,17 @@ const loadVisitCount = async () => {
     if (!Array.isArray(savedData.visitedSessions)) {
       throw new Error("Saved visit sessions are invalid");
     }
-    totalVisits = savedData.totalVisits;
+    totalVisits = Math.max(savedData.totalVisits, startingVisitCount);
     for (const sessionId of savedData.visitedSessions) {
       if (typeof sessionId === "string") visitedSessions.add(sessionId);
+    }
+    if (totalVisits !== savedData.totalVisits) {
+      await saveVisitCount(totalVisits, [...visitedSessions]);
     }
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
     await mkdir(dirname(visitDataPath), { recursive: true });
-    await saveVisitCount(0, []);
+    await saveVisitCount(startingVisitCount, []);
   }
 };
 
